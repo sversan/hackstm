@@ -1,0 +1,7 @@
+{
+  "name": "HacksTM Neon Bidding Platform",
+  "description": "A high-performance bidding and service management platform with a stunning neon aesthetic for tech services.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

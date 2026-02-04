@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HacksTM // Neon Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'hacks-dark': '#0a0a0a',
+            'hacks-orange': '#FF8C00',
+            'hacks-neon-green': '#39FF14',
+            'hacks-neon-red': '#FF0000',
+            'hacks-yellow': '#FFFF00',
+          },
+          fontFamily: {
+            mono: ['"Fira Code"', 'monospace'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'neon-orange': '0 0 10px #FF8C00, 0 0 20px rgba(255, 140, 0, 0.2)',
+            'neon-green': '0 0 10px #39FF14, 0 0 20px rgba(57, 255, 20, 0.2)',
+            'neon-red': '0 0 10px #FF0000, 0 0 20px rgba(255, 0, 0, 0.2)',
+            'neon-yellow': '0 0 10px #FFFF00, 0 0 20px rgba(255, 255, 0, 0.2)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    .neon-border {
+      position: relative;
+    }
+    .neon-border::after {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      border: 1px solid currentColor;
+      border-radius: inherit;
+      pointer-events: none;
+      filter: blur(2px);
+      opacity: 0.5;
+    }
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    .scanline {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 2px;
+      background: rgba(57, 255, 20, 0.1);
+      z-index: 50;
+      pointer-events: none;
+      animation: scanline 8s linear infinite;
+    }
+    @keyframes flash-green {
+      0% { box-shadow: 0 0 0px #39FF14; border-color: #39FF14; }
+      20% { box-shadow: 0 0 40px #39FF14; border-color: #39FF14; transform: scale(1.02); }
+      100% { box-shadow: 0 0 10px #39FF14; border-color: #39FF14; transform: scale(1); }
+    }
+    @keyframes flash-red {
+      0% { box-shadow: 0 0 0px #FF0000; border-color: #FF0000; }
+      20% { box-shadow: 0 0 40px #FF0000; border-color: #FF0000; transform: scale(1.02); }
+      100% { box-shadow: 0 0 10px #FF0000; border-color: #FF0000; transform: scale(1); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .status-flash-accepted {
+      animation: flash-green 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .status-flash-rejected {
+      animation: flash-red 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .animate-marquee {
+      animation: marquee 40s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div class="scanline"></div>
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
